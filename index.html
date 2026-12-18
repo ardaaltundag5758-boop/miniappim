@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#050608" />
-<title>Airdrop Noktası — Rewards Preview</title>
+<title>Airdrop Noktası — Rewards</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+<script src="https://unpkg.com/@tonconnect/ui@6.2.1/dist/tonconnect-ui.min.js"></script>
 <style>
 :root{
   --bg:#050608;--bg2:#090b0f;--surface:#111419;--surface2:#161a21;--surface3:#1b2029;
@@ -63,15 +63,15 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}
 .invite-cta:before{content:"";position:absolute;inset:-50% auto -50% -25%;width:35%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent)}.invite-cta:active{transform:translateY(1px) scale(.99)}
 .cta-copy{display:flex;align-items:center;gap:10px;text-align:left;position:relative}.cta-icon{width:36px;height:36px;border-radius:13px;background:rgba(255,255,255,.17);display:grid;place-items:center;border:1px solid rgba(255,255,255,.17)}.cta-main{font-size:12px;font-weight:900}.cta-sub{font-size:9px;color:rgba(255,255,255,.75);margin-top:3px}.cta-arrow{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:rgba(4,17,30,.22);border:1px solid rgba(255,255,255,.2);position:relative}
 .quick-actions{display:flex;gap:8px;margin-top:9px}.quick-btn{flex:1;border:1px solid var(--line);background:linear-gradient(145deg,#171c24,#101318);border-radius:15px;min-height:42px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:10px;font-weight:750;color:#cbd3dc;box-shadow:inset 0 1px rgba(255,255,255,.04)}.quick-btn svg{color:#49d9e2}
-.progress-card{border:1px solid rgba(255,193,90,.16);border-radius:21px;background:radial-gradient(ellipse at 100% 0%,rgba(202,129,31,.11),transparent 42%),linear-gradient(135deg,#17181b,#111419);padding:14px 14px 13px;box-shadow:inset 0 1px rgba(255,255,255,.04)}.progress-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.progress-title{font-size:11px;font-weight:850}.next-badge{font-size:8px;padding:5px 8px;border-radius:999px;background:rgba(255,189,84,.12);border:1px solid rgba(255,189,84,.24);color:#ffd080;font-weight:850;letter-spacing:.05em}.progress-line{height:8px;background:#292a2c;border-radius:20px;margin-top:12px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}.progress-fill{height:100%;width:87%;border-radius:20px;background:linear-gradient(90deg,#db8b32,#ffc65f 62%,#8cf0ce);box-shadow:0 0 13px rgba(255,190,80,.45);position:relative}.progress-fill:after{content:"";position:absolute;right:0;top:0;bottom:0;width:30px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));filter:blur(3px)}.progress-bottom{display:flex;justify-content:space-between;margin-top:8px;color:#8e949d;font-size:9px}.progress-bottom strong{color:#ffd17f}
+.progress-card{border:1px solid rgba(255,193,90,.16);border-radius:21px;background:radial-gradient(ellipse at 100% 0%,rgba(202,129,31,.11),transparent 42%),linear-gradient(135deg,#17181b,#111419);padding:14px 14px 13px;box-shadow:inset 0 1px rgba(255,255,255,.04)}.progress-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.progress-title{font-size:11px;font-weight:850}.next-badge{font-size:8px;padding:5px 8px;border-radius:999px;background:rgba(255,189,84,.12);border:1px solid rgba(255,189,84,.24);color:#ffd080;font-weight:850;letter-spacing:.05em}.progress-line{height:8px;background:#292a2c;border-radius:20px;margin-top:12px;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}.progress-fill{height:100%;width:0%;border-radius:20px;background:linear-gradient(90deg,#db8b32,#ffc65f 62%,#8cf0ce);box-shadow:0 0 13px rgba(255,190,80,.45);position:relative}.progress-fill:after{content:"";position:absolute;right:0;top:0;bottom:0;width:30px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55));filter:blur(3px)}.progress-bottom{display:flex;justify-content:space-between;margin-top:8px;color:#8e949d;font-size:9px}.progress-bottom strong{color:#ffd17f}
 .task-list{display:flex;flex-direction:column;gap:7px}.task-row{display:flex;align-items:center;gap:10px;padding:10px 11px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(24,28,35,.96),rgba(15,18,23,.96));box-shadow:inset 0 1px rgba(255,255,255,.035);transition:border .2s,background .2s,transform .2s}.task-row.done{border-color:rgba(48,215,157,.24);background:linear-gradient(145deg,rgba(17,49,42,.55),rgba(15,24,23,.96))}.task-icon{width:37px;height:37px;border-radius:13px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(145deg,rgba(35,133,255,.18),rgba(0,213,193,.09));border:1px solid rgba(63,188,255,.18);color:#59d6ee}.task-copy{flex:1;min-width:0}.task-name{font-size:10px;font-weight:830;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task-desc{font-size:8px;color:#818b96;margin-top:4px}.task-right{display:flex;align-items:center;gap:5px;flex-shrink:0}.reward-chip{padding:6px 7px;border-radius:999px;color:#50e2b0;background:rgba(32,200,143,.11);border:1px solid rgba(55,226,169,.18);font-size:9px;font-weight:900;white-space:nowrap}.task-action{width:26px;height:26px;border:0;border-radius:50%;background:rgba(255,255,255,.055);color:#aeb8c3;display:grid;place-items:center}.task-row.done .task-action{color:#45e0a9;background:rgba(49,211,151,.14)}
 /* shared cards and screens */
 .surface{background:linear-gradient(145deg,#171b22,#101318);border:1px solid var(--line);border-radius:23px;box-shadow:inset 0 1px rgba(255,255,255,.045),0 10px 25px rgba(0,0,0,.15)}
 .page-title{font-size:24px;letter-spacing:-.05em;font-weight:900;margin:5px 0 5px}.page-kicker{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:#40d5ce;font-weight:850}.page-intro{font-size:11px;color:#89939e;line-height:1.5;margin:0 0 17px}
 .invite-hero{padding:19px;border-radius:27px;position:relative;overflow:hidden;background:radial-gradient(circle at 90% 18%,rgba(19,226,203,.28),transparent 32%),linear-gradient(130deg,#075a9e,#047c8e 52%,#1244a4);border:1px solid rgba(116,246,232,.25);box-shadow:0 16px 34px rgba(0,99,150,.2)}.invite-hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(255,255,255,.23);border-radius:50%;right:-60px;top:-74px;box-shadow:0 0 0 17px rgba(255,255,255,.045),0 0 0 35px rgba(255,255,255,.025)}.invite-hero>*{position:relative;z-index:1}.invite-hero h2{font-size:23px;line-height:1.08;letter-spacing:-.055em;margin:12px 0 8px;font-weight:920;max-width:250px}.invite-hero p{font-size:10px;color:rgba(255,255,255,.78);line-height:1.45;max-width:255px;margin:0}.invite-amount{font-size:27px;font-weight:950;letter-spacing:-.06em;margin-top:15px}.invite-tools{display:flex;gap:8px;margin-top:14px}.invite-tools button{border:1px solid rgba(255,255,255,.24);border-radius:15px;padding:11px 12px;background:rgba(3,15,32,.18);font-size:10px;font-weight:850;backdrop-filter:blur(8px)}.invite-tools .primary{background:#efffff;color:#07576f;border-color:#fff;box-shadow:0 7px 20px rgba(0,0,0,.12)}
 .two-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}.mini-stat{padding:13px;border-radius:19px}.mini-stat small{font-size:9px;color:#858e9a;font-weight:750}.mini-stat strong{display:block;font-size:19px;margin-top:6px;letter-spacing:-.04em}.mini-stat em{display:block;font-style:normal;font-size:9px;color:#5ce0b1;margin-top:4px}
-.list-card{padding:14px}.list-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.055)}.list-row:last-child{border-bottom:0;padding-bottom:0}.person-avatar{width:35px;height:35px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#1d9e9a,#225cff);font-size:11px;font-weight:900;color:white;flex-shrink:0}.list-main{flex:1;min-width:0}.list-main b{font-size:10px;display:block}.list-main span{font-size:9px;color:#7f8994;display:block;margin-top:4px}.status{font-size:8px;font-weight:850;padding:6px 8px;border-radius:99px;white-space:nowrap}.status.ok{color:#56e1ae;background:rgba(46,211,158,.1);border:1px solid rgba(46,211,158,.15)}.status.wait{color:#ffce77;background:rgba(255,190,78,.09);border:1px solid rgba(255,190,78,.16)}
-.podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:7px;align-items:end;margin:18px 0 14px}.podium-person{text-align:center;position:relative}.podium-avatar{margin:0 auto 8px;width:51px;height:51px;border-radius:18px;display:grid;place-items:center;font-size:15px;font-weight:950;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,#49515d,#161b23);box-shadow:0 7px 18px rgba(0,0,0,.3)}.podium-person.first .podium-avatar{width:62px;height:62px;border-radius:21px;background:linear-gradient(145deg,#ffda7b,#ba6d17);color:#241707;border:2px solid #ffd36e;box-shadow:0 0 24px rgba(255,186,71,.25)}.podium-person.second .podium-avatar{background:linear-gradient(145deg,#d9e3ec,#737e8a);color:#17212b}.podium-person.third .podium-avatar{background:linear-gradient(145deg,#c78a59,#694026);color:#fff}.podium-name{font-size:9px;font-weight:850}.podium-earned{font-size:9px;color:#55dfb1;margin-top:4px;font-weight:850}.podium-base{margin-top:8px;border-radius:15px 15px 8px 8px;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.035));border:1px solid var(--line);padding:10px 4px;font-size:12px;font-weight:950;color:#f0d18b}.first .podium-base{height:57px;background:linear-gradient(180deg,rgba(255,183,64,.24),rgba(255,183,64,.06));border-color:rgba(255,191,89,.23);padding-top:13px}.second .podium-base{height:43px;color:#cbd6e2}.third .podium-base{height:34px;color:#d6a077}
+.list-card{padding:14px}.list-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.055)}.list-row:last-child{border-bottom:0;padding-bottom:0}.person-avatar{overflow:hidden;width:35px;height:35px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#1d9e9a,#225cff);font-size:11px;font-weight:900;color:white;flex-shrink:0}.list-main{flex:1;min-width:0}.list-main b{font-size:10px;display:block}.list-main span{font-size:9px;color:#7f8994;display:block;margin-top:4px}.status{font-size:8px;font-weight:850;padding:6px 8px;border-radius:99px;white-space:nowrap}.status.ok{color:#56e1ae;background:rgba(46,211,158,.1);border:1px solid rgba(46,211,158,.15)}.status.wait{color:#ffce77;background:rgba(255,190,78,.09);border:1px solid rgba(255,190,78,.16)}
+.podium{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:7px;align-items:end;margin:18px 0 14px}.podium-person{text-align:center;position:relative}.podium-avatar{overflow:hidden;margin:0 auto 8px;width:51px;height:51px;border-radius:18px;display:grid;place-items:center;font-size:15px;font-weight:950;border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,#49515d,#161b23);box-shadow:0 7px 18px rgba(0,0,0,.3)}.podium-person.first .podium-avatar{width:62px;height:62px;border-radius:21px;background:linear-gradient(145deg,#ffda7b,#ba6d17);color:#241707;border:2px solid #ffd36e;box-shadow:0 0 24px rgba(255,186,71,.25)}.podium-person.second .podium-avatar{background:linear-gradient(145deg,#d9e3ec,#737e8a);color:#17212b}.podium-person.third .podium-avatar{background:linear-gradient(145deg,#c78a59,#694026);color:#fff}.podium-name{font-size:9px;font-weight:850}.podium-earned{font-size:9px;color:#55dfb1;margin-top:4px;font-weight:850}.podium-base{margin-top:8px;border-radius:15px 15px 8px 8px;background:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.035));border:1px solid var(--line);padding:10px 4px;font-size:12px;font-weight:950;color:#f0d18b}.first .podium-base{height:57px;background:linear-gradient(180deg,rgba(255,183,64,.24),rgba(255,183,64,.06));border-color:rgba(255,191,89,.23);padding-top:13px}.second .podium-base{height:43px;color:#cbd6e2}.third .podium-base{height:34px;color:#d6a077}
 .rank-list{padding:5px 13px}.rank-entry{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.055)}.rank-entry:last-child{border-bottom:0}.rank-no{width:22px;text-align:center;color:#7f8994;font-size:10px;font-weight:850}.rank-entry.you{background:linear-gradient(90deg,rgba(0,193,192,.11),transparent);margin:0 -6px;padding:11px 6px;border-radius:12px}.rank-amount{margin-left:auto;font-size:10px;font-weight:900;color:#5be0b0}.your-rank{position:sticky;bottom:calc(91px + env(safe-area-inset-bottom));margin-top:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(110deg,rgba(13,108,113,.97),rgba(18,62,113,.97));border:1px solid rgba(69,227,208,.28);box-shadow:0 8px 25px rgba(0,0,0,.35);display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(16px)}.your-rank small{font-size:9px;color:#b5d7d7}.your-rank strong{font-size:16px}
 .wallet-total{padding:18px;border-radius:25px;background:radial-gradient(circle at 95% 10%,rgba(0,219,180,.22),transparent 35%),linear-gradient(135deg,#17232a,#101419);border:1px solid rgba(63,222,188,.18)}.wallet-total small{color:#8a9a9f;font-size:9px;font-weight:800;letter-spacing:.13em}.wallet-total h2{font-size:34px;letter-spacing:-.06em;margin:7px 0 13px;font-weight:950;font-variant-numeric:tabular-nums}.wallet-breakdown{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wallet-breakdown div{background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.07);padding:10px;border-radius:15px}.wallet-breakdown span{display:block;font-size:8px;color:#8b989e}.wallet-breakdown b{display:block;font-size:13px;margin-top:5px}.transaction{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.055)}.transaction:last-child{border-bottom:0}.tx-icon{width:36px;height:36px;border-radius:13px;display:grid;place-items:center;background:rgba(36,208,153,.1);color:#56dfac;border:1px solid rgba(56,220,168,.15)}.tx-icon.pending{background:rgba(255,191,88,.1);color:#ffd17c;border-color:rgba(255,191,88,.17)}.tx-copy{flex:1}.tx-copy b{font-size:10px;display:block}.tx-copy span{font-size:8px;color:#808b96;display:block;margin-top:4px}.tx-amount{font-size:11px;font-weight:900;color:#57dfae}.tx-amount.pending{color:#ffcd75}
 .withdraw-hero{padding:17px;border-radius:23px;background:radial-gradient(circle at 90% 0,rgba(45,134,255,.24),transparent 36%),linear-gradient(135deg,#141d2a,#101419);border:1px solid rgba(72,149,255,.19)}.network-chip{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:99px;background:rgba(36,198,160,.11);border:1px solid rgba(58,223,178,.2);font-size:9px;font-weight:850;color:#6ce5ba}.network-dot{width:7px;height:7px;border-radius:50%;background:#31d9a3;box-shadow:0 0 9px #31d9a3}.form-label{font-size:9px;color:#a5adb6;font-weight:800;display:block;margin:14px 0 7px}.field{width:100%;border-radius:16px;border:1px solid rgba(255,255,255,.1);background:#0b0e13;color:white;padding:13px 14px;outline:none;font-size:11px;transition:border .2s,box-shadow .2s}.field:focus{border-color:rgba(54,195,255,.58);box-shadow:0 0 0 3px rgba(32,153,255,.09)}.field::placeholder{color:#59626e}.amount-wrap{position:relative}.amount-wrap .field{padding-right:52px}.amount-suffix{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:10px;font-weight:900;color:#58dcb1}.available-line{display:flex;justify-content:space-between;color:#7f8994;font-size:9px;margin-top:8px}.available-line b{color:#57dfac}.warning-note{font-size:9px;line-height:1.5;color:#a9a18d;background:rgba(255,190,82,.07);border:1px solid rgba(255,190,82,.13);padding:11px;border-radius:14px;margin-top:13px}.submit-btn{width:100%;border:0;border-radius:17px;padding:14px;margin-top:14px;font-size:11px;font-weight:900;color:#061a1a;background:linear-gradient(105deg,#5df0c0,#21bfda);box-shadow:0 8px 22px rgba(30,209,189,.17)}
@@ -134,99 +134,97 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}
 .sheet-footnote{font-size:8px;color:#66727f;text-align:center;padding:10px 0 2px}
 @media(max-width:360px){.activity-sheet{height:56svh;padding-left:14px;padding-right:14px}.wallet-connect-copy b{font-size:10px}}
 
+
+/* Production launch gate */
+.launch-gate{min-height:100svh;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 50% 0,rgba(25,125,255,.16),transparent 45%),#050608;color:#f6f8fb}
+.launch-card{width:min(100%,390px);padding:28px 24px;border:1px solid rgba(255,255,255,.1);border-radius:30px;background:linear-gradient(145deg,#171b22,#0d1015);box-shadow:0 25px 80px rgba(0,0,0,.5);text-align:center}
+.launch-logo{width:64px;height:64px;margin:0 auto 18px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(135deg,#27dda8,#2878ff 65%,#9257ff);font-size:27px;font-weight:950}
+.launch-card h1{font-size:21px;margin:0 0 9px}.launch-card p{font-size:13px;line-height:1.6;color:#99a3b0;margin:0}
+.launch-card button{margin-top:20px;border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(100deg,#2878ff,#00c9c0);font-weight:850;color:white}
+[hidden]{display:none!important}
+/* Stable one-track carousel: viewport clips, track moves */
+.campaign-wrap{position:relative;margin-bottom:16px}
+.campaign-viewport{width:100%;overflow:hidden;border-radius:25px;touch-action:pan-y;user-select:none;-webkit-user-select:none;box-shadow:0 16px 38px rgba(0,0,0,.25)}
+.campaign-track{display:flex;width:100%;overflow:visible;border-radius:0;transition:transform .48s cubic-bezier(.22,.75,.25,1);will-change:transform}
+.campaign-track.dragging{transition:none}
+.campaign{flex:0 0 100%;width:100%;min-width:100%;max-width:100%}
+.dots .dot{width:7px;height:7px;cursor:pointer}
+.task-list:empty:after,.list-card:empty:after,.rank-list:empty:after,.sheet-transactions:empty:after{content:attr(data-empty);display:block;padding:18px 12px;text-align:center;color:#84909d;font-size:11px}
+.podium-avatar img,.person-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}.dynamic-avatar{object-fit:cover;border-radius:inherit;width:100%;height:100%;display:block}
+
 </style>
 </head>
 <body>
-<div class="app-shell">
-  <div class="statusbar"><span>9:41</span><span class="status-icons"><svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M1 10V7.8M5 10V5.5M9 10V3.1M13 10V1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg width="15" height="12" viewBox="0 0 15 12" fill="none"><path d="M1 4.1C4.7.8 10.3.8 14 4.1L7.5 11 1 4.1Z" fill="currentColor"/></svg><svg width="22" height="12" viewBox="0 0 22 12" fill="none"><rect x=".5" y=".5" width="18" height="11" rx="3" stroke="currentColor"/><rect x="2.2" y="2.2" width="13.5" height="7.6" rx="1.5" fill="currentColor"/><path d="M20 4v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
+<div class="launch-gate" id="launchGate">
+  <div class="launch-card">
+    <div class="launch-logo">A</div>
+    <h1 id="gateTitle">Telegram üzerinden açın</h1>
+    <p id="gateMessage">Airdrop Noktası Rewards güvenli Telegram oturumu gerektirir. Uygulamayı Telegram botumuzun menüsünden açın.</p>
+    <button id="gateButton" type="button" hidden>Telegram'ı aç</button>
+  </div>
+</div>
+<div class="app-shell" id="appShell" hidden>
   <div class="content">
     <header class="topbar">
       <div class="brand"><div class="brand-mark"><svg width="25" height="25" viewBox="0 0 28 28" fill="none"><path d="M14 2.5 25 8.8v10.4L14 25.5 3 19.2V8.8L14 2.5Z" stroke="white" stroke-width="1.5"/><path d="m8 17 5.8-9.5L20 17h-4.1l-2.1-3.4L11.7 17H8Z" fill="white"/><circle cx="20" cy="8" r="2" fill="#83FFE2"/></svg></div><div class="brand-copy"><div class="brand-title">AIRDROP NOKTASI</div><div class="brand-sub">REWARDS CLUB</div></div></div>
-      <div class="top-actions"><button class="icon-btn" aria-label="Bildirimler" onclick="showToast('Bildirim merkezi yakında')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button><button class="avatar-btn" aria-label="Profil" onclick="openProfile()"><span class="avatar-in"><span id="headerInitial">N</span><img id="headerPhoto" alt="Telegram profile" hidden /></span></button></div>
+      <div class="top-actions"><button class="avatar-btn" aria-label="Profil" onclick="openProfile()"><span class="avatar-in"><span id="headerInitial" hidden></span><img id="headerPhoto" alt="Telegram profile" hidden /></span></button></div>
     </header>
 
     <!-- HOME -->
     <section class="page active" id="page-home">
       <div class="campaign-wrap">
-        <div class="campaign-track" id="campaignTrack" aria-label="Kampanyalar">
-          <article class="campaign"><div class="campaign-copy"><div class="eyebrow"><i class="live-dot"></i> HAFTALIK YARIŞMA</div><h2>Haftalık ödül<br>havuzu seni bekliyor.</h2><p>En çok geçerli davet yapanlar özel ödüller kazanır.</p></div><div class="campaign-art"><strong>TOP<br>10</strong></div></article>
-          <article class="campaign purple"><div class="campaign-copy"><div class="eyebrow">✦ DAVET BONUSU</div><h2>Arkadaşını getir,<br>$0.50 kazan.</h2><p>Her gerçek ve doğrulanmış davet topluluğu büyütür.</p></div><div class="campaign-art"><strong>+$<br>0.50</strong></div></article>
-          <article class="campaign gold"><div class="campaign-copy"><div class="eyebrow">✦ ÖZEL AVANTAJ</div><h2>Cüzdanını bağla,<br>bonus fırsatını keşfet.</h2><p>TON cüzdanını güvenli bağlantı ile eşleştir.</p></div><div class="campaign-art"><strong>TON<br>✦</strong></div></article>
-          <article class="campaign"><div class="campaign-copy"><div class="eyebrow"><i class="live-dot"></i> TOPLULUK DUYURUSU</div><h2>Yeni airdrop'ları<br>kaçırma.</h2><p>Güncel fırsatlar ve görevler için duyuru kanalını takip et.</p></div><div class="campaign-art"><strong>AP<br>★</strong></div></article>
+        <div class="campaign-viewport" id="campaignViewport" aria-label="Campaigns">
+          <div class="campaign-track" id="campaignTrack"></div>
         </div>
-        <div class="dots" id="campaignDots"><button class="dot active" aria-label="1. kampanya" ></button><button class="dot" aria-label="2. kampanya" ></button><button class="dot" aria-label="3. kampanya" ></button><button class="dot" aria-label="4. kampanya" ></button></div>
+        <div class="dots" id="campaignDots" aria-label="Campaign pages"></div>
       </div>
 
       <div class="hero-card" onclick="openWallet()" role="button" aria-label="Cüzdan ayrıntılarını aç">
-        <div class="card-top"><div class="user-info"><div class="user-pic" id="heroAvatar"><span id="heroInitial">N</span><img id="heroPhoto" alt="Telegram profile" hidden /></div><div><div class="user-name" id="userName">Nefry</div><div class="user-handle" id="userHandle">@nefry.eth · Demo</div></div></div></div>
-        <div class="card-balance"><div class="balance-label">TOPLAM KAZANCIN</div><div class="balance-value"><span class="currency">$</span><span id="totalBalance">128.40</span></div><div class="balance-caption">Airdrop Noktası ödül bakiyen · Demo hesap</div></div>
+        <div class="card-top"><div class="user-info"><div class="user-pic" id="heroAvatar"><span id="heroInitial" hidden></span><img id="heroPhoto" alt="Telegram profile" hidden /></div><div><div class="user-name" id="userName">—</div><div class="user-handle" id="userHandle">—</div></div></div></div>
+        <div class="card-balance"><div class="balance-label">TOPLAM KAZANCIN</div><div class="balance-value"><span class="currency">$</span><span id="totalBalance">—</span></div><div class="balance-caption">Airdrop Noktası rewards balance</div></div>
         <div class="card-foot"><span></span><button class="details-trigger" type="button" onclick="event.stopPropagation();openActivitySheet()"><span>AYRINTILAR</span><b>↗</b></button></div>
       </div>
       <div class="stat-grid">
-        <div class="stat-card"><div class="stat-k">ÇEKİLEBİLİR</div><div class="stat-v green" id="homeAvailable">$87.20</div></div>
-        <div class="stat-card"><div class="stat-k">BEKLEYEN ÖDÜL</div><div class="stat-v gold">$41.20</div></div>
-        <div class="stat-card"><div class="stat-k">TOPLAM DAVET</div><div class="stat-v">24</div></div>
-        <div class="stat-card"><div class="stat-k">SIRALAMAN</div><div class="stat-v blue">#128</div></div>
+        <div class="stat-card"><div class="stat-k">ÇEKİLEBİLİR</div><div class="stat-v green" id="homeAvailable">—</div></div>
+        <div class="stat-card"><div class="stat-k">BEKLEYEN ÖDÜL</div><div class="stat-v gold" id="homePending">—</div></div>
+        <div class="stat-card"><div class="stat-k">TOPLAM DAVET</div><div class="stat-v" id="homeReferralCount">—</div></div>
+        <div class="stat-card"><div class="stat-k">SIRALAMAN</div><div class="stat-v blue" id="homeRank">—</div></div>
       </div>
 
-      <button class="invite-cta" onclick="navigate('invite')"><span class="cta-copy"><span class="cta-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6"/></svg></span><span><span class="cta-main">Davet Et &amp; $0.50 Kazan</span><span class="cta-sub">Arkadaşlarını topluluğa getir</span></span></span><span class="cta-arrow">↗</span></button>
+      <button class="invite-cta" onclick="navigate('invite')"><span class="cta-copy"><span class="cta-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6"/></svg></span><span><span class="cta-main">Davet Et &amp; <span id="referralRewardCta">ödül kazan</span></span><span class="cta-sub">Arkadaşlarını topluluğa getir</span></span></span><span class="cta-arrow">↗</span></button>
       <div class="quick-actions"><button class="quick-btn" onclick="copyReferral()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Bağlantıyı kopyala</button><button class="quick-btn" onclick="shareReferral()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>Paylaş</button></div>
 
-      <div class="section-head"><div><div class="section-title">Sonraki hedefin</div><div class="section-sub">Bir sonraki seviyeye çok yakınsın</div></div><span class="next-badge">+$12.80 KALDI</span></div>
-      <div class="progress-card"><div class="progress-head"><div class="progress-title">Çekim hedefine ilerleme</div><div class="progress-title" style="color:#ffd17d" id="progressPercent">87%</div></div><div class="progress-line"><div class="progress-fill"></div></div><div class="progress-bottom"><span>$87.20 birikti</span><strong>Hedef: $100.00</strong></div></div>
+      <div class="section-head"><div><div class="section-title">Çekim hedefin</div><div class="section-sub">İlk çekim eşiğine ilerlemen</div></div><span class="next-badge" id="nextBadge">—</span></div>
+      <div class="progress-card"><div class="progress-head"><div class="progress-title">Çekim hedefine ilerleme</div><div class="progress-title" style="color:#ffd17d" id="progressPercent">—</div></div><div class="progress-line"><div class="progress-fill"></div></div><div class="progress-bottom"><span id="progressEarned">—</span><strong id="progressGoal">—</strong></div></div>
 
-      <div class="section-head"><div><div class="section-title">Görevler</div><div class="section-sub">Tamamla, ödülünü bakiyene ekle</div></div><button class="text-link" onclick="showToast('Tüm görevler yakında')">Tüm görevler ↗</button></div>
-      <div class="task-list" id="homeTasks">
-        <div class="task-row" data-task="channel"><div class="task-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.7 3.3a1.2 1.2 0 0 0-1.3-.2L3.1 9.8c-1 .4-.9 1.8.1 2.1l4.4 1.4 1.5 4.8c.3 1 1.5 1.1 2 .3l2.2-3.4 4.4 3.3c.8.6 1.9.2 2.1-.8l2.5-13c.1-.5-.1-1-.6-1.2ZM9 12.7l8.7-6.1-7.1 7.7-.4 2.7-1.2-4.3Z"/></svg></div><div class="task-copy"><div class="task-name">Telegram kanalına katıl</div><div class="task-desc">@AirdropNoktasiDuyuru · Üyelik kontrolü</div></div><div class="task-right"><span class="reward-chip">+$0.20</span><button class="task-action" onclick="taskDemo('channel')">›</button></div></div>
-        <div class="task-row" data-task="social"><div class="task-icon" style="color:#f1f4f7;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1)"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3L12 14.9 5.9 22H2.8l7.3-8.4L2.3 2h6.5l4.5 6.6L18.9 2Zm-1.1 18h1.7L7.8 3.9H6L17.8 20Z"/></svg></div><div class="task-copy"><div class="task-name">X hesabımızı takip et</div><div class="task-desc">Sosyal medya görevi · Demo</div></div><div class="task-right"><span class="reward-chip">+$0.10</span><button class="task-action" onclick="taskDemo('social')">›</button></div></div>
-        <div class="task-row" data-task="daily"><div class="task-icon" style="color:#ffca70;background:rgba(255,190,78,.08);border-color:rgba(255,190,78,.14)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="task-copy"><div class="task-name">Günlük giriş bonusu</div><div class="task-desc">Her gün uygulamaya uğra</div></div><div class="task-right"><span class="reward-chip">+$0.05</span><button class="task-action" onclick="taskDemo('daily')">›</button></div></div>
-        <div class="task-row" data-task="wallet"><div class="task-icon wallet-task-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M16 12h.01M3 9h18"/></svg></div><div class="task-copy"><div class="task-name">Cüzdanını bağla</div><div class="task-desc" id="walletTaskDesc">TON cüzdanını güvenli şekilde bağla</div></div><div class="task-right"><span class="reward-chip">+$0.25</span><button class="task-action" onclick="connectWalletFromTask()">›</button></div></div>
-      </div>
-      <div style="text-align:center;font-size:8px;color:#535c67;margin:15px 0 0">ÖNİZLEME MODU · GÖSTERİM AMAÇLI VERİLER</div>
+      <div class="section-head"><div><div class="section-title">Görevler</div><div class="section-sub">Tamamla, ödülünü bakiyene ekle</div></div><button class="text-link" type="button" onclick="scrollToTasks()">Tüm görevler ↗</button></div>
+      <div class="task-list" id="homeTasks" data-empty="Henüz aktif görev yok."></div>
     </section>
 
     <!-- INVITE -->
     <section class="page" id="page-invite">
       <div class="page-kicker">GROW TOGETHER</div><h1 class="page-title">Davet et. Kazan.<br>Birlikte büyü.</h1><p class="page-intro">Arkadaşlarını Airdrop Noktası topluluğuna getir, geçerli davetlerin için ödül kazan.</p>
-      <div class="invite-hero"><div class="eyebrow"><i class="live-dot"></i> REFERANS PROGRAMI</div><h2>Her arkadaşın<br>bir fırsat.</h2><p>Senin bağlantınla gelen ve kanal üyeliği doğrulanan her yeni kullanıcı ödül kazandırır.</p><div class="invite-amount">+$0.50 <span style="font-size:10px;font-weight:750;letter-spacing:0;color:rgba(255,255,255,.72)">/ geçerli davet</span></div><div class="invite-tools"><button class="primary" onclick="copyReferral()">Bağlantıyı kopyala</button><button onclick="shareReferral()">Paylaş ↗</button></div></div>
-      <div class="two-stats"><div class="surface mini-stat"><small>TOPLAM DAVET</small><strong>24</strong><em>↗ +4 bu hafta</em></div><div class="surface mini-stat"><small>DAVET KAZANCIN</small><strong>$12.00</strong><em>Ödül geçmişinde görüntüle</em></div></div>
-      <div class="section-head"><div><div class="section-title">Davet bağlantın</div><div class="section-sub">Bu prototipte örnek bağlantı</div></div><span class="status ok">AKTİF</span></div>
-      <div class="surface" style="padding:12px;display:flex;align-items:center;gap:8px"><div style="font-size:9px;color:#b9c4ce;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">t.me/AirdropNoktasiDuyuru</div><button class="icon-btn" style="width:34px;height:34px" onclick="copyReferral()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div>
-      <div class="section-head"><div><div class="section-title">Son davetlerin</div><div class="section-sub">Davet edilen kullanıcıların durumu</div></div><button class="text-link" onclick="showToast('Davet geçmişinin tamamı yakında')">Tümü</button></div>
-      <div class="surface list-card">
-        <div class="list-row"><div class="person-avatar">MK</div><div class="list-main"><b>mert_k</b><span>Bugün · Kanal üyeliği doğrulandı</span></div><span class="status ok">+ $0.50</span></div>
-        <div class="list-row"><div class="person-avatar" style="background:linear-gradient(145deg,#9c49de,#2f61da)">AY</div><div class="list-main"><b>ayse_y</b><span>Dün · Kontrol bekliyor</span></div><span class="status wait">Bekliyor</span></div>
-        <div class="list-row"><div class="person-avatar" style="background:linear-gradient(145deg,#d28c3e,#a84454)">DK</div><div class="list-main"><b>denizk</b><span>17 Ara · Kanal üyeliği doğrulandı</span></div><span class="status ok">+ $0.50</span></div>
-        <div class="list-row"><div class="person-avatar" style="background:linear-gradient(145deg,#248e9e,#2462aa)">EA</div><div class="list-main"><b>emir_a</b><span>16 Ara · Kanal üyeliği doğrulandı</span></div><span class="status ok">+ $0.50</span></div>
-      </div>
-      <div class="warning-note">Not: Gerçek referans bağlantıları ve üyelik doğrulaması Telegram botu ile sunucu entegrasyonu tamamlandığında etkinleşir.</div>
+      <div class="invite-hero"><div class="eyebrow"><i class="live-dot"></i> REFERANS PROGRAMI</div><h2>Her arkadaşın<br>bir fırsat.</h2><p>Senin bağlantınla gelen ve kanal üyeliği doğrulanan her yeni kullanıcı ödül kazandırır.</p><div class="invite-amount" id="inviteRewardAmount">+$— <span style="font-size:10px;font-weight:750;letter-spacing:0;color:rgba(255,255,255,.72)">/ geçerli davet</span></div><div class="invite-tools"><button class="primary" onclick="copyReferral()">Bağlantıyı kopyala</button><button onclick="shareReferral()">Paylaş ↗</button></div></div>
+      <div class="two-stats"><div class="surface mini-stat"><small>TOPLAM DAVET</small><strong id="inviteTotalCount">—</strong><em id="inviteVerifiedCount">—</em></div><div class="surface mini-stat"><small>DAVET KAZANCIN</small><strong id="inviteEarnings">—</strong><em>Ödül geçmişinde görüntüle</em></div></div>
+      <div class="section-head"><div><div class="section-title">Davet bağlantın</div><div class="section-sub">Sana özel Telegram bağlantısı</div></div><span class="status ok" id="referralStatus">AKTİF</span></div>
+      <div class="surface" style="padding:12px;display:flex;align-items:center;gap:8px"><div id="referralLink" style="font-size:9px;color:#b9c4ce;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">—</div><button class="icon-btn" style="width:34px;height:34px" onclick="copyReferral()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div>
+      <div class="section-head"><div><div class="section-title">Son davetlerin</div><div class="section-sub">Davet edilen kullanıcıların durumu</div></div></div>
+      <div class="surface list-card" id="referralList" data-empty="Henüz davetin yok."></div>
     </section>
 
     <!-- LEADERBOARD -->
     <section class="page" id="page-leaderboard">
-      <div class="page-kicker">COMMUNITY RANK</div><h1 class="page-title">Liderlik tablosu</h1><p class="page-intro">Topluluğa katkı sağlayan en aktif üyeler. Sıralamalar örnek verilerle gösterilir.</p>
-      <div class="surface" style="padding:14px 12px 12px;background:radial-gradient(ellipse at 50% 0,rgba(255,183,76,.12),transparent 52%),linear-gradient(145deg,#191b20,#101318)"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;font-weight:850">Haftanın yıldızları</div><span class="status wait">17–23 ARALIK</span></div>
-        <div class="podium">
-          <div class="podium-person second"><div class="podium-avatar">AR</div><div class="podium-name">arda_r</div><div class="podium-earned">$86.40</div><div class="podium-base">2</div></div>
-          <div class="podium-person first"><div class="podium-avatar">M</div><div class="podium-name">mertx</div><div class="podium-earned">$124.80</div><div class="podium-base">1</div></div>
-          <div class="podium-person third"><div class="podium-avatar">ZE</div><div class="podium-name">zeynep</div><div class="podium-earned">$72.10</div><div class="podium-base">3</div></div>
-        </div>
-      </div>
-      <div class="section-head"><div><div class="section-title">En çok kazananlar</div><div class="section-sub">Bu haftanın sıralaması</div></div><button class="text-link" onclick="showToast('Dönem seçimi yakında')">Haftalık⌄</button></div>
-      <div class="surface rank-list">
-        <div class="rank-entry"><div class="rank-no">04</div><div class="person-avatar" style="width:31px;height:31px">SA</div><div class="list-main"><b>samet_a</b><span>18 geçerli davet</span></div><div class="rank-amount">$68.20</div></div>
-        <div class="rank-entry"><div class="rank-no">05</div><div class="person-avatar" style="width:31px;height:31px;background:linear-gradient(145deg,#b54c8c,#5b4fc9)">EK</div><div class="list-main"><b>elifk</b><span>16 geçerli davet</span></div><div class="rank-amount">$61.50</div></div>
-        <div class="rank-entry"><div class="rank-no">06</div><div class="person-avatar" style="width:31px;height:31px;background:linear-gradient(145deg,#bd7f33,#7c4a31)">BK</div><div class="list-main"><b>burakx</b><span>14 geçerli davet</span></div><div class="rank-amount">$54.80</div></div>
-        <div class="rank-entry"><div class="rank-no">07</div><div class="person-avatar" style="width:31px;height:31px;background:linear-gradient(145deg,#2c9c8e,#225ac2)">NA</div><div class="list-main"><b>nisa_a</b><span>12 geçerli davet</span></div><div class="rank-amount">$49.20</div></div>
-        <div class="rank-entry you"><div class="rank-no" style="color:#6ee6cf">128</div><div class="person-avatar" style="width:31px;height:31px;background:linear-gradient(145deg,#15bba5,#1768dd)">N</div><div class="list-main"><b>Sen · Nefry</b><span>24 toplam davet</span></div><div class="rank-amount">$128.40</div></div>
-      </div>
-      <div class="your-rank"><div><small>BU HAFTAKİ SIRALAMAN</small><div style="font-size:10px;font-weight:850;margin-top:4px">Daha üst sıralara çıkabilirsin</div></div><strong>#128</strong></div>
+      <div class="page-kicker">COMMUNITY RANK</div><h1 class="page-title">Liderlik tablosu</h1><p class="page-intro">Topluluğa katkı sağlayan üyeler. Sıralama gerçek doğrulanmış kazançlara göre hesaplanır.</p>
+      <div class="surface" style="padding:14px 12px 12px;background:radial-gradient(ellipse at 50% 0,rgba(255,183,76,.12),transparent 52%),linear-gradient(145deg,#191b20,#101318)"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:11px;font-weight:850">Topluluk liderleri</div><span class="status wait" id="leaderboardPeriod">GÜNCEL</span></div><div class="podium" id="leaderboardPodium"></div></div>
+      <div class="section-head"><div><div class="section-title">En çok davet yapanlar</div><div class="section-sub">Doğrulanmış topluluk sıralaması</div></div></div>
+      <div class="surface rank-list" id="leaderboardList" data-empty="Henüz sıralama verisi yok."></div>
+      <div class="your-rank"><div><small>SENİN SIRALAMAN</small><div style="font-size:10px;font-weight:850;margin-top:4px" id="myRankCaption">Sıralaman hesaplanıyor</div></div><strong id="myRank">—</strong></div>
     </section>
 
     <!-- WITHDRAW -->
     <section class="page" id="page-withdraw">
-      <div class="page-kicker">REWARD WITHDRAWAL</div><h1 class="page-title">Çekim alanı</h1><p class="page-intro">Çekilebilir bakiyeni görüntüle ve TON cüzdanını güvenli bağlantıyla eşleştir. Bu sürüm arayüz önizlemesidir.</p>
-      <div class="withdraw-hero"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:9px;color:#9aa9b6;font-weight:800;letter-spacing:.1em">ÇEKİLEBİLİR BAKİYE</span><span class="network-chip"><i class="network-dot"></i> TON AĞI</span></div><div style="font-size:34px;font-weight:950;letter-spacing:-.06em;margin-top:7px;font-variant-numeric:tabular-nums" id="withdrawAvailable">$87.20</div><div style="font-size:9px;color:#7f8d9a;margin-top:4px">Örnek bakiye · Gerçek ödeme yapılmaz</div></div>
+      <div class="page-kicker">REWARD WITHDRAWAL</div><h1 class="page-title">Çekim alanı</h1><p class="page-intro">Çekilebilir bakiyeni görüntüle ve TON cüzdanını güvenli bağlantıyla eşleştir.</p>
+      <div class="withdraw-hero"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:9px;color:#9aa9b6;font-weight:800;letter-spacing:.1em">ÇEKİLEBİLİR BAKİYE</span><span class="network-chip"><i class="network-dot"></i> TON AĞI</span></div><div style="font-size:34px;font-weight:950;letter-spacing:-.06em;margin-top:7px;font-variant-numeric:tabular-nums" id="withdrawAvailable">—</div><div style="font-size:9px;color:#7f8d9a;margin-top:4px" id="withdrawMinimum">Minimum çekim: —</div></div>
       <div class="section-head"><div><div class="section-title">TON cüzdanı</div><div class="section-sub">Çekim talebi için cüzdan bağlantısı gerekir</div></div></div>
       <div class="ton-wallet-card surface" id="tonWalletCard">
         <div class="wallet-connect-top"><div class="ton-mark"><svg viewBox="0 0 24 24" width="23" height="23" fill="none"><path d="M4.1 7.2 10.8 18a1.4 1.4 0 0 0 2.4 0l6.7-10.8A1.5 1.5 0 0 0 18.6 5H5.4a1.5 1.5 0 0 0-1.3 2.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.4 5 3.6 13.8L15.6 5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></div><div class="wallet-connect-copy"><b>Telegram Cüzdanı Bağla</b><span>TON Connect · Uyumlu cüzdanlar</span></div><span class="wallet-state-dot" id="walletStateDot"></span></div>
@@ -235,526 +233,25 @@ button,input{font:inherit}button{cursor:pointer;color:inherit}
         <div class="wallet-connect-foot" id="walletConnectFoot">Adres girişi yok · Bağlantı TON Connect üzerinden açılır</div>
       </div>
       <div class="section-head"><div><div class="section-title">Yeni çekim talebi</div><div class="section-sub">Cüzdan bağlandıktan sonra miktarı belirle</div></div></div>
-      <form class="surface withdraw-form" onsubmit="submitDemoWithdrawal(event)"><label class="form-label" for="withdrawAmount">ÇEKİM MİKTARI</label><div class="amount-wrap"><input class="field" id="withdrawAmount" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal"/><span class="amount-suffix">USD</span></div><div class="available-line"><span>Kullanılabilir: <b id="withdrawAvailableSmall">$87.20</b></span><b onclick="document.getElementById('withdrawAmount').value='87.20'" style="cursor:pointer">Tümünü kullan</b></div><div class="warning-note">Bu prototipte gerçek çekim talebi veya ödeme oluşturulmaz. Cüzdan bağlantısı yalnızca TON Connect oturumunu doğrular.</div><button class="submit-btn" id="withdrawSubmit" type="submit" disabled>Cüzdan bağla ve devam et ↗</button></form>
-      <div class="section-head"><div><div class="section-title">Çekim geçmişi</div><div class="section-sub">Örnek talep durumları</div></div></div>
-      <div class="surface list-card"><div class="transaction"><div class="tx-icon pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="tx-copy"><b>TON çekim talebi</b><span>18 Aralık 2026 · İncelemede</span></div><div class="tx-amount pending">$25.00</div></div><div class="transaction"><div class="tx-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/></svg></div><div class="tx-copy"><b>Örnek çekim kaydı</b><span>10 Aralık 2026 · Tamamlandı</span></div><div class="tx-amount">$12.00</div></div></div>
+      <form class="surface withdraw-form" id="withdrawForm"><label class="form-label" for="withdrawAmount">ÇEKİM MİKTARI</label><div class="amount-wrap"><input class="field" id="withdrawAmount" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal"/><span class="amount-suffix">USD</span></div><div class="available-line"><span>Kullanılabilir: <b id="withdrawAvailableSmall">—</b></span><b onclick="document.getElementById('withdrawAmount').value=document.getElementById('withdrawAvailable').dataset.amount||''" style="cursor:pointer">Tümünü kullan</b></div><div class="warning-note" id="withdrawNotice">Çekim talepleri inceleme için yönetime iletilir. Ödeme manuel olarak gerçekleştirilir.</div><button class="submit-btn" id="withdrawSubmit" type="submit" disabled>Cüzdan bağla ve devam et ↗</button></form>
+      <div class="section-head"><div><div class="section-title">Çekim geçmişi</div><div class="section-sub">Gerçek talep durumların</div></div></div>
+      <div class="surface list-card" id="withdrawalList" data-empty="Henüz çekim talebin yok."></div>
     </section>
 
     <!-- WALLET DETAIL -->
     <section class="page" id="page-wallet">
       <div class="secondary-head"><button class="back-btn" onclick="navigate('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button><h1>Cüzdan detayları</h1></div>
-      <div class="wallet-total"><small>TOPLAM KAZANÇ</small><h2 id="walletTotal">$128.40</h2><div class="wallet-breakdown"><div><span>Çekilebilir</span><b id="walletAvailable" style="color:#59e1ad">$87.20</b></div><div><span>Bekleyen ödül</span><b style="color:#ffd078">$41.20</b></div></div></div>
-      <div class="section-head"><div><div class="section-title">İşlem geçmişi</div><div class="section-sub">Kazanç ve bakiye hareketlerin</div></div><button class="text-link" onclick="showToast('Filtreler yakında')">Filtrele</button></div>
-      <div class="surface list-card">
-        <div class="transaction"><div class="tx-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></div><div class="tx-copy"><b>Arkadaş daveti ödülü</b><span>18 Ara 2026 · Onaylandı</span></div><div class="tx-amount">+$0.50</div></div>
-        <div class="transaction"><div class="tx-icon pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="tx-copy"><b>Kanal katılım görevi</b><span>18 Ara 2026 · Beklemede</span></div><div class="tx-amount pending">+$0.20</div></div>
-        <div class="transaction"><div class="tx-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M7 8l5-5 5 5"/></svg></div><div class="tx-copy"><b>Hoş geldin bonusu</b><span>15 Ara 2026 · Onaylandı</span></div><div class="tx-amount">+$2.00</div></div>
-        <div class="transaction"><div class="tx-icon pending"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div class="tx-copy"><b>Haftalık yarışma ödülü</b><span>14 Ara 2026 · İncelemede</span></div><div class="tx-amount pending">+$5.00</div></div>
-        <div class="transaction"><div class="tx-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 12 4 4L19 6"/></svg></div><div class="tx-copy"><b>Arkadaş daveti ödülü</b><span>12 Ara 2026 · Onaylandı</span></div><div class="tx-amount">+$0.50</div></div>
-      </div>
-      <div class="warning-note">Tüm tutarlar arayüz tasarımını göstermek için kullanılan örnek verilerdir. Henüz gerçek bir hesap veya ödeme sistemi bağlı değildir.</div>
+      <div class="wallet-total"><small>TOPLAM KAZANÇ</small><h2 id="walletTotal">—</h2><div class="wallet-breakdown"><div><span>Çekilebilir</span><b id="walletAvailable" style="color:#59e1ad">—</b></div><div><span>Bekleyen ödül</span><b id="walletPending" style="color:#ffd078">—</b></div></div></div>
+      <div class="section-head"><div><div class="section-title">İşlem geçmişi</div><div class="section-sub">Kazanç ve bakiye hareketlerin</div></div></div>
+      <div class="surface list-card" id="walletTransactions" data-empty="Henüz işlem kaydı yok."></div>
     </section>
   </div>
 
   <nav class="nav-wrap" aria-label="Pusula navigasyonu"><div class="nav-label">P U S U L A</div><div class="nav-items"><button class="nav-item active" data-page="home" onclick="navigate('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg><span>Ana Sayfa</span></button><button class="nav-item" data-page="invite" onclick="navigate('invite')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6"/></svg><span>Davet</span></button><button class="nav-item" data-page="leaderboard" onclick="navigate('leaderboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4ZM7 7H4v2a4 4 0 0 0 4 4M17 7h3v2a4 4 0 0 1-4 4"/></svg><span>Liderlik</span></button><button class="nav-item" data-page="withdraw" onclick="navigate('withdraw')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/></svg><span>Çekim</span></button></div></nav>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<div class="modal-backdrop" id="profileModal" onclick="if(event.target===this)closeProfile()"><div class="modal"><div class="modal-handle"></div><div class="modal-title">Profil & Ayarlar</div><div class="modal-sub">Hesabın ve uygulama tercihlerin</div><div class="modal-row"><span>Telegram hesabı</span><b id="profileTelegramName">@nefry.eth</b></div><div class="modal-row"><span>Uygulama dili</span><div class="segmented"><button id="langTR" class="active" onclick="setLanguage('tr')">TR</button><button id="langEN" onclick="setLanguage('en')">EN</button></div></div><div class="modal-row"><span>Destek</span><button class="text-link" onclick="showToast(t('Destek bağlantısı daha sonra eklenecek'));closeProfile()">Yardım merkezi ↗</button></div><div style="font-size:8px;color:#65707d;line-height:1.5;margin-top:10px">Bu bir tasarım prototipidir. Profil ve bakiye bilgileri örnek olarak gösterilir.</div><button class="submit-btn" style="margin-top:13px" onclick="closeProfile()">Tamam</button></div></div>
-<div class="sheet-backdrop" id="activitySheetBackdrop" onclick="if(event.target===this)closeActivitySheet()"><section class="activity-sheet" id="activitySheet" role="dialog" aria-modal="true" aria-labelledby="activitySheetTitle"><div class="sheet-drag-zone" id="sheetDragZone"><div class="sheet-handle"></div><div class="sheet-heading"><div><div class="sheet-kicker">AIRDROP NOKTASI</div><h2 id="activitySheetTitle">Hesap hareketleri</h2><p>Kazançların ve bakiye değişimlerin</p></div><button class="sheet-close" type="button" onclick="closeActivitySheet()" aria-label="Kapat">×</button></div></div><div class="sheet-scroll"><div class="sheet-summary"><span>TOPLAM KAZANÇ</span><b id="sheetTotal">$128.40</b></div><div class="sheet-transactions" id="sheetTransactions"><div class="transaction"><div class="tx-icon"><span>＋</span></div><div class="tx-copy"><b>Arkadaş daveti ödülü</b><span>18 Ara 2026 · Onaylandı</span></div><div class="tx-amount">+$0.50</div></div><div class="transaction"><div class="tx-icon pending"><span>◷</span></div><div class="tx-copy"><b>Kanal katılım görevi</b><span>18 Ara 2026 · Beklemede</span></div><div class="tx-amount pending">+$0.20</div></div><div class="transaction"><div class="tx-icon"><span>↗</span></div><div class="tx-copy"><b>Hoş geldin bonusu</b><span>15 Ara 2026 · Onaylandı</span></div><div class="tx-amount">+$2.00</div></div><div class="transaction"><div class="tx-icon pending"><span>◷</span></div><div class="tx-copy"><b>Haftalık yarışma ödülü</b><span>14 Ara 2026 · İncelemede</span></div><div class="tx-amount pending">+$5.00</div></div></div><div class="sheet-footnote">Örnek hesap hareketleri · Gerçek hesap bağlantısı henüz kurulmadı.</div></div></section></div>
-<script>
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
-let currentPage = 'home';
-let slideIndex = 0;
-let toastTimer = null;
-let autoSlideTimer = null;
-let language = 'tr';
-let tonConnectUI = null;
-let connectedWallet = null;
-let walletAddress = '';
-let demoTotal = (()=>{try{return Number(localStorage.getItem('adn_demo_total'))||128.40;}catch(e){return 128.40;}})();
-let demoAvailable = (()=>{try{return Number(localStorage.getItem('adn_demo_available'))||87.20;}catch(e){return 87.20;}})();
-let walletTaskRewarded = (()=>{try{return localStorage.getItem('adn_wallet_task_rewarded')==='1';}catch(e){return false;}})();
-let textNodes = [];
-const textBase = new WeakMap();
-
-const translations = {
-  en: {
-    'HAFTALIK YARIŞMA':'WEEKLY CONTEST',
-    'Haftalık ödül':'Weekly reward',
-    'havuzu seni bekliyor.':'pool is waiting.',
-    'En çok geçerli davet yapanlar özel ödüller kazanır.':'Top verified inviters win special rewards.',
-    '✦ DAVET BONUSU':'✦ INVITE BONUS',
-    'Arkadaşını getir,':'Bring a friend,',
-    '$0.50 kazan.':'earn $0.50.',
-    'Her gerçek ve doğrulanmış davet topluluğu büyütür.':'Every real, verified invite helps the community grow.',
-    '✦ ÖZEL AVANTAJ':'✦ SPECIAL BENEFIT',
-    'Cüzdanını bağla,':'Connect your wallet,',
-    'bonus fırsatını keşfet.':'unlock a bonus opportunity.',
-    'TON cüzdanını güvenli bağlantı ile eşleştir.':'Securely connect your TON wallet.',
-    '✦ TOPLULUK DUYURUSU':'✦ COMMUNITY UPDATE',
-    'TOPLULUK DUYURUSU':'COMMUNITY UPDATE',
-    "Yeni airdrop'ları":'Discover new airdrops',
-    "kaçırma.":'before you miss them.',
-    'Güncel fırsatlar ve görevler için duyuru kanalını takip et.':'Follow the announcement channel for new opportunities and tasks.',
-    'TOPLAM KAZANCIN':'TOTAL EARNINGS',
-    'Airdrop Noktası ödül bakiyen · Demo hesap':'Your Airdrop Noktası rewards · Demo account',
-    'AYRINTILAR':'ACTIVITY',
-    'ÇEKİLEBİLİR':'AVAILABLE',
-    'BEKLEYEN ÖDÜL':'PENDING REWARDS',
-    'TOPLAM DAVET':'TOTAL INVITES',
-    'SIRALAMAN':'YOUR RANK',
-    'Davet Et & $0.50 Kazan':'Invite & Earn $0.50',
-    'Arkadaşlarını topluluğa getir':'Bring your friends to the community',
-    'Bağlantıyı kopyala':'Copy link',
-    'Paylaş':'Share',
-    'Sonraki hedefin':'Your next milestone',
-    'Bir sonraki seviyeye çok yakınsın':'You are close to your next milestone',
-    '+$12.80 KALDI':'$12.80 TO GO',
-    'Çekim hedefine ilerleme':'Progress toward your goal',
-    '$87.20 birikti':'$87.20 earned',
-    'Hedef: $100.00':'Goal: $100.00',
-    'Görevler':'Tasks',
-    'Tamamla, ödülünü bakiyene ekle':'Complete tasks and collect rewards',
-    'Tüm görevler ↗':'All tasks ↗',
-    'Telegram kanalına katıl':'Join the Telegram channel',
-    '@AirdropNoktasiDuyuru · Üyelik kontrolü':'@AirdropNoktasiDuyuru · Membership check',
-    'X hesabımızı takip et':'Follow our X account',
-    'Sosyal medya görevi · Demo':'Social media task · Demo',
-    'Günlük giriş bonusu':'Daily check-in bonus',
-    'Her gün uygulamaya uğra':'Visit the app every day',
-    'Cüzdanını bağla':'Connect your wallet',
-    'TON cüzdanını güvenli şekilde bağla':'Securely connect your TON wallet',
-    'ÖNİZLEME MODU · GÖSTERİM AMAÇLI VERİLER':'PREVIEW MODE · SAMPLE DATA',
-    'REWARD WITHDRAWAL':'REWARD WITHDRAWAL',
-    'Çekim alanı':'Withdrawals',
-    'Çekilebilir bakiyeni görüntüle ve TON cüzdanını güvenli bağlantıyla eşleştir. Bu sürüm arayüz önizlemesidir.':'View your available balance and securely connect a TON wallet. This is a UI preview.',
-    'ÇEKİLEBİLİR BAKİYE':'AVAILABLE BALANCE',
-    'TON AĞI':'TON NETWORK',
-    'Örnek bakiye · Gerçek ödeme yapılmaz':'Sample balance · No real payment is made',
-    'TON cüzdanı':'TON wallet',
-    'Çekim talebi için cüzdan bağlantısı gerekir':'A connected wallet is required to request a withdrawal',
-    'Telegram Cüzdanı Bağla':'Connect Telegram Wallet',
-    'TON Connect · Uyumlu cüzdanlar':'TON Connect · Compatible wallets',
-    'BAĞLI CÜZDAN':'CONNECTED WALLET',
-    'Bağlantıyı kes':'Disconnect',
-    'Adres girişi yok · Bağlantı TON Connect üzerinden açılır':'No manual address · Connect securely via TON Connect',
-    'Yeni çekim talebi':'New withdrawal request',
-    'Cüzdan bağlandıktan sonra miktarı belirle':'Set an amount after connecting your wallet',
-    'ÇEKİM MİKTARI':'WITHDRAWAL AMOUNT',
-    'Kullanılabilir:':'Available:',
-    'Tümünü kullan':'Use all',
-    'Bu prototipte gerçek çekim talebi veya ödeme oluşturulmaz. Cüzdan bağlantısı yalnızca TON Connect oturumunu doğrular.':'This prototype does not create real withdrawal requests or payments. Wallet connection only verifies a TON Connect session.',
-    'Cüzdan bağla ve devam et ↗':'Connect wallet to continue ↗',
-    'Çekim geçmişi':'Withdrawal history',
-    'Örnek talep durumları':'Sample request statuses',
-    'TON çekim talebi':'TON withdrawal request',
-    '18 Aralık 2026 · İncelemede':'18 Dec 2026 · Under review',
-    'Örnek çekim kaydı':'Sample withdrawal record',
-    '10 Aralık 2026 · Tamamlandı':'10 Dec 2026 · Completed',
-    'Cüzdan detayları':'Wallet details',
-    'TOPLAM KAZANÇ':'TOTAL EARNINGS',
-    'Çekilebilir':'Available',
-    'Bekleyen ödül':'Pending rewards',
-    'İşlem geçmişi':'Transaction history',
-    'Kazanç ve bakiye hareketlerin':'Your earnings and balance activity',
-    'Filtrele':'Filter',
-    'Arkadaş daveti ödülü':'Referral reward',
-    '18 Ara 2026 · Onaylandı':'18 Dec 2026 · Approved',
-    'Kanal katılım görevi':'Channel join task',
-    '18 Ara 2026 · Beklemede':'18 Dec 2026 · Pending',
-    'Hoş geldin bonusu':'Welcome bonus',
-    '15 Ara 2026 · Onaylandı':'15 Dec 2026 · Approved',
-    'Haftalık yarışma ödülü':'Weekly contest reward',
-    '14 Ara 2026 · İncelemede':'14 Dec 2026 · Under review',
-    '12 Ara 2026 · Onaylandı':'12 Dec 2026 · Approved',
-    'Tüm tutarlar arayüz tasarımını göstermek için kullanılan örnek verilerdir. Henüz gerçek bir hesap veya ödeme sistemi bağlı değildir.':'All amounts are sample values for this interface preview. No real account or payment system is connected.',
-    'Profil & Ayarlar':'Profile & Settings',
-    'Hesabın ve uygulama tercihlerin':'Your account and app preferences',
-    'Telegram hesabı':'Telegram account',
-    'Uygulama dili':'App language',
-    'Destek':'Support',
-    'Yardım merkezi ↗':'Help center ↗',
-    'Bu bir tasarım prototipidir. Profil ve bakiye bilgileri örnek olarak gösterilir.':'This is a design prototype. Profile and balance details are sample data.',
-    'Tamam':'Done',
-    'Hesap hareketleri':'Account activity',
-    'Kazançların ve bakiye değişimlerin':'Your rewards and balance changes',
-    'Örnek hesap hareketleri · Gerçek hesap bağlantısı henüz kurulmadı.':'Sample account activity · No real account is connected yet.',
-    'Filtreler yakında':'Filters coming soon',
-    'Bildirim merkezi yakında':'Notifications are coming soon',
-    'Destek bağlantısı daha sonra eklenecek':'Support link will be added later',
-    'Kanal bağlantısı kopyalandı':'Channel link copied',
-    'Kopyalama için tarayıcı izni gerekli':'Browser permission is required to copy',
-    'Paylaşım açılamadı':'Unable to open sharing',
-    'Language set to English':'Language set to English',
-    'Uygulama dili Türkçe':'App language set to Turkish',
-    'Cüzdan bağlantısı için uygulamanın HTTPS üzerinde yayınlanması gerekiyor.':'Wallet connection requires the app to be published over HTTPS.',
-    'TON Connect yüklenemedi. İnternet bağlantını kontrol et.':'TON Connect could not load. Check your internet connection.',
-    'Cüzdan bağlantısı açılamadı.':'Could not open wallet connection.',
-    'Cüzdan bağlantısı kesildi.':'Wallet disconnected.',
-    'Cüzdan bağlandı. Cüzdan bağlama görevi demo olarak tamamlandı.':'Wallet connected. The wallet task is complete in this demo.',
-    'Önizleme: Gerçek çekim talebi oluşturulmadı.':'Preview: no real withdrawal request was created.',
-    'Önce TON cüzdanını bağla.':'Connect your TON wallet first.',
-    'Geçerli bir çekim miktarı gir.':'Enter a valid withdrawal amount.',
-    'Bu demo görev zaten tamamlandı':'This demo task is already complete',
-    'Demo tamamlandı · Gerçek kontrol bağlı değil':'Demo completed · Live verification is not connected',
-    'Demo etkileşimi: gerçek ödül veya bakiye verilmedi':'Demo interaction: no real reward or balance was issued',
-    'Destek bağlantısı daha sonra eklenecek':'Support link will be added later',
-    'Ana Sayfa':'Home',
-    'Davet':'Invite',
-    'Liderlik':'Leaderboard',
-    'Çekim':'Withdraw',
-    'GROW TOGETHER':'GROW TOGETHER',
-    'Davet et. Kazan.':'Invite. Earn.',
-    'Birlikte büyü.':'Grow together.',
-    'Arkadaşlarını Airdrop Noktası topluluğuna getir, geçerli davetlerin için ödül kazan.':'Bring friends to the Airdrop Noktası community and earn rewards for valid invites.',
-    'REFERANS PROGRAMI':'REFERRAL PROGRAM',
-    'Her arkadaşın':'Every friend is',
-    'bir fırsat.':'an opportunity.',
-    'Senin bağlantınla gelen ve kanal üyeliği doğrulanan her yeni kullanıcı ödül kazandırır.':'Every new user who joins through your link and verifies channel membership earns you a reward.',
-    '/ geçerli davet':'/ valid invite',
-    'Paylaş ↗':'Share ↗',
-    '↗ +4 bu hafta':'↗ +4 this week',
-    'Davet kazancın':'Your referral earnings',
-    'DAVET KAZANCIN':'YOUR REFERRAL EARNINGS',
-    'Ödül geçmişinde görüntüle':'View in reward history',
-    'Davet bağlantın':'Your referral link',
-    'Bu prototipte örnek bağlantı':'Sample link in this prototype',
-    'AKTİF':'ACTIVE',
-    'Son davetlerin':'Recent invites',
-    'Davet edilen kullanıcıların durumu':'Status of invited users',
-    'Tümü':'All',
-    'Bugün · Kanal üyeliği doğrulandı':'Today · Channel membership verified',
-    'Dün · Kontrol bekliyor':'Yesterday · Awaiting verification',
-    'Bekliyor':'Pending',
-    '17 Ara · Kanal üyeliği doğrulandı':'17 Dec · Channel membership verified',
-    '16 Ara · Kanal üyeliği doğrulandı':'16 Dec · Channel membership verified',
-    'Not: Gerçek referans bağlantıları ve üyelik doğrulaması Telegram botu ile sunucu entegrasyonu tamamlandığında etkinleşir.':'Note: Real referral links and membership verification will activate after Telegram bot and server integration.',
-    'COMMUNITY RANK':'COMMUNITY RANK',
-    'Liderlik tablosu':'Leaderboard',
-    'Topluluğa katkı sağlayan en aktif üyeler. Sıralamalar örnek verilerle gösterilir.':'The most active community contributors. Rankings use sample data.',
-    'Haftanın yıldızları':'Stars of the week',
-    '17–23 ARALIK':'DEC 17–23',
-    'En çok kazananlar':'Top earners',
-    'Bu haftanın sıralaması':'This week’s ranking',
-    'Haftalık⌄':'Weekly⌄',
-    '18 geçerli davet':'18 valid invites',
-    '16 geçerli davet':'16 valid invites',
-    '14 geçerli davet':'14 valid invites',
-    '12 geçerli davet':'12 valid invites',
-    'Sen · Nefry':'You · Nefry',
-    '24 toplam davet':'24 total invites',
-    'BU HAFTAKİ SIRALAMAN':'YOUR RANK THIS WEEK',
-    'Daha üst sıralara çıkabilirsin':'You can climb higher',
-  }
-};
-
-function haptic(){
-  try{
-    const tg=window.Telegram?.WebApp;
-    if(tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-    else if(navigator.vibrate) navigator.vibrate(10);
-  }catch(e){}
-}
-function showToast(msg){
-  const el=$('#toast'); if(!el)return;
-  el.textContent=msg; el.classList.add('show');
-  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2600);
-}
-function t(key){return language==='en'?(translations.en[key]||key):key;}
-function navigate(page){
-  haptic(); currentPage=page;
-  $$('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
-  $$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function openWallet(){navigate('wallet');}
-function openProfile(){haptic();$('#profileModal').classList.add('show');}
-function closeProfile(){$('#profileModal').classList.remove('show');}
-
-// Telegram identity: use the SDK photo when available; always retain a graceful initial fallback.
-function initTelegramProfile(){
-  const user=window.Telegram?.WebApp?.initDataUnsafe?.user;
-  const firstName=user?.first_name || 'Nefry';
-  const fullName=[firstName,user?.last_name].filter(Boolean).join(' ');
-  const username=user?.username ? '@'+user.username : (user?.id ? 'Telegram ID '+user.id : '@nefry.eth · Demo');
-  const initial=(firstName.trim()[0]||'N').toLocaleUpperCase('tr-TR');
-  $('#userName').textContent=fullName;
-  $('#userHandle').textContent=username;
-  $('#profileTelegramName').textContent=user?.username ? '@'+user.username : fullName;
-  $('#heroInitial').textContent=initial;
-  $('#headerInitial').textContent=initial;
-  const photo=user?.photo_url;
-  if(photo){
-    [['heroPhoto','heroInitial'],['headerPhoto','headerInitial']].forEach(([imgId,initialId])=>{
-      const img=$('#'+imgId),fallback=$('#'+initialId);
-      img.onload=()=>{img.hidden=false;fallback.hidden=true;};
-      img.onerror=()=>{img.hidden=true;fallback.hidden=false;};
-      img.src=photo;
-    });
-  }
-  try{window.Telegram?.WebApp?.ready();window.Telegram?.WebApp?.expand();}catch(e){}
-}
-
-// Capture the original text nodes once. Language changes update the whole UI without reloading.
-function captureTextNodes(){
-  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
-  let node;
-  while((node=walker.nextNode())){
-    if(!node.nodeValue.trim() || ['SCRIPT','STYLE'].includes(node.parentElement?.tagName)) continue;
-    textBase.set(node,node.nodeValue);
-    textNodes.push(node);
-  }
-}
-function setDynamicText(element,text){
-  if(!element)return;
-  element.textContent=text;
-  const node=element.firstChild;
-  if(node && node.nodeType===Node.TEXT_NODE){textBase.set(node,text);if(!textNodes.includes(node))textNodes.push(node);}
-}
-function setLanguage(lang,notify=true){
-  language=lang;
-  document.documentElement.lang=lang;
-  if(!textNodes.length)captureTextNodes();
-  for(const node of textNodes){
-    if(!node.isConnected)continue;
-    const base=textBase.get(node);
-    if(typeof base!=='string')continue;
-    const trimmed=base.trim();
-    const translated=translations.en[trimmed]||trimmed;
-    const leading=base.match(/^\s*/)?.[0]||'';
-    const trailing=base.match(/\s*$/)?.[0]||'';
-    node.nodeValue=leading+(lang==='en'?translated:trimmed)+trailing;
-  }
-  $('#langTR').classList.toggle('active',lang==='tr');
-  $('#langEN').classList.toggle('active',lang==='en');
-  renderWalletStatus();
-  renderDemoBalances();
-  refreshCompletedTaskText();
-  $('#profileModal .modal-row:nth-of-type(1) span').textContent=lang==='en'?'Telegram account':'Telegram hesabı';
-  $('.avatar-btn').setAttribute('aria-label',lang==='en'?'Profile':'Profil');
-  if(notify)showToast(lang==='en'?'Language set to English':'Uygulama dili Türkçe');
-}
-
-// Smooth 4-slide carousel with touch/mouse drag, clickable dots and a resettable autoplay timer.
-const campaignTrack=$('#campaignTrack');
-let dragStartX=0,dragDelta=0,dragging=false,dragPointerId=null;
-function goSlide(index,options={}){
-  const {feedback=true,restart=true}=options;
-  const count=$$('.campaign').length;
-  slideIndex=(index+count)%count;
-  campaignTrack.classList.remove('dragging');
-  campaignTrack.style.transition='';
-  campaignTrack.style.transform=`translate3d(-${slideIndex*100}%,0,0)`;
-  $$('.dot').forEach((dot,n)=>{dot.classList.toggle('active',n===slideIndex);dot.setAttribute('aria-pressed',n===slideIndex?'true':'false');});
-  if(feedback)haptic();
-  if(restart)restartAutoSlide();
-}
-function restartAutoSlide(){
-  clearTimeout(autoSlideTimer);
-  autoSlideTimer=setTimeout(()=>{
-    if(!document.hidden && !dragging)goSlide(slideIndex+1,{feedback:false,restart:false});
-    restartAutoSlide();
-  },6800);
-}
-campaignTrack.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='mouse' && e.button!==0)return;
-  dragging=true;dragPointerId=e.pointerId;dragStartX=e.clientX;dragDelta=0;
-  campaignTrack.classList.add('dragging');campaignTrack.style.transition='none';
-  try{campaignTrack.setPointerCapture(e.pointerId);}catch(err){}
-  clearTimeout(autoSlideTimer);
-});
-campaignTrack.addEventListener('pointermove',e=>{
-  if(!dragging || e.pointerId!==dragPointerId)return;
-  dragDelta=e.clientX-dragStartX;
-  campaignTrack.style.transform=`translate3d(calc(-${slideIndex*100}% + ${dragDelta}px),0,0)`;
-});
-function endCampaignDrag(e){
-  if(!dragging || (e.pointerId!==undefined && e.pointerId!==dragPointerId))return;
-  const width=campaignTrack.clientWidth;
-  const threshold=Math.max(42,width*.16);
-  const delta=dragDelta;
-  dragging=false;dragPointerId=null;
-  if(Math.abs(delta)>threshold)goSlide(slideIndex+(delta<0?1:-1));
-  else goSlide(slideIndex,{feedback:false});
-}
-campaignTrack.addEventListener('pointerup',endCampaignDrag);
-campaignTrack.addEventListener('pointercancel',endCampaignDrag);
-$$('.dot').forEach((dot,index)=>dot.addEventListener('click',()=>goSlide(index)));
-campaignTrack.addEventListener('mouseenter',()=>clearTimeout(autoSlideTimer));
-campaignTrack.addEventListener('mouseleave',()=>{if(!dragging)restartAutoSlide();});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(autoSlideTimer);else restartAutoSlide();});
-
-async function copyReferral(){
-  const text='Airdrop Noktası topluluğuna katıl: https://t.me/AirdropNoktasiDuyuru';
-  try{await navigator.clipboard.writeText(text);showToast(t('Kanal bağlantısı kopyalandı'));}
-  catch(e){showToast(t('Kopyalama için tarayıcı izni gerekli'));}
-  haptic();
-}
-async function shareReferral(){
-  const data={title:'Airdrop Noktası',text:'Airdrop Noktası topluluğuna katıl ve yeni fırsatları takip et.',url:'https://t.me/AirdropNoktasiDuyuru'};
-  try{if(navigator.share)await navigator.share(data);else await copyReferral();}
-  catch(e){if(e.name!=='AbortError')showToast(t('Paylaşım açılamadı'));}
-  haptic();
-}
-function taskDemo(id){
-  haptic();const row=document.querySelector(`[data-task="${id}"]`);if(!row)return;
-  if(row.classList.contains('done')){showToast(t('Bu demo görev zaten tamamlandı'));return;}
-  row.classList.add('done');
-  const btn=row.querySelector('.task-action');
-  btn.innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4L19 6"/></svg>';
-  setDynamicText(row.querySelector('.task-desc'),t('Demo tamamlandı · Gerçek kontrol bağlı değil'));
-  setDynamicText(row.querySelector('.reward-chip'),language==='en'?'Done':'Tamamlandı');
-  showToast(t('Demo etkileşimi: gerçek ödül veya bakiye verilmedi'));
-}
-function refreshCompletedTaskText(){
-  $$('.task-row.done').forEach(row=>{
-    if(row.dataset.task==='wallet'){
-      setDynamicText(row.querySelector('.task-desc'),language==='en'?'Wallet connected · Demo task completed':'Cüzdan bağlandı · Demo görev tamamlandı');
-      setDynamicText(row.querySelector('.reward-chip'),language==='en'?'Done':'Tamamlandı');
-    }else if(row.dataset.task!=='wallet'){
-      setDynamicText(row.querySelector('.task-desc'),t('Demo tamamlandı · Gerçek kontrol bağlı değil'));
-      setDynamicText(row.querySelector('.reward-chip'),language==='en'?'Done':'Tamamlandı');
-    }
-  });
-}
-
-// Demo balance is intentionally local-only; no backend balance or payment is created here.
-function renderDemoBalances(){
-  const total=demoTotal.toFixed(2),available=demoAvailable.toFixed(2);
-  $('#totalBalance').textContent=total;
-  $('#homeAvailable').textContent='$'+available;
-  $('#walletTotal').textContent='$'+total;
-  $('#walletAvailable').textContent='$'+available;
-  $('#withdrawAvailable').textContent='$'+available;
-  $('#withdrawAvailableSmall').textContent='$'+available;
-  $('#sheetTotal').textContent='$'+total;
-  const pct=Math.min(100,Math.round((demoAvailable/100)*100));
-  $('#progressPercent').textContent=pct+'%';
-  $('.progress-fill').style.width=pct+'%';
-  const remaining=Math.max(0,100-demoAvailable).toFixed(2);
-  $('.next-badge').textContent=language==='en'?'$'+remaining+' TO GO':'$'+remaining+' KALDI';
-  $('.progress-bottom span').textContent=language==='en'?'$'+available+' earned':'$'+available+' birikti';
-}
-
-// TON Connect: static-file preview explains the HTTPS/manifest requirement; it becomes live when hosted.
-function compactAddress(address){return address.length>14?address.slice(0,6)+'…'+address.slice(-5):address;}
-function renderWalletStatus(){
-  const card=$('#tonWalletCard');if(!card)return;
-  const connected=!!connectedWallet;
-  card.classList.toggle('connected',connected);
-  $('#walletConnectedInfo').hidden=!connected;
-  $('#connectWalletButton').hidden=connected;
-  $('#connectedAddress').textContent=connected?compactAddress(walletAddress):'';
-  $('#withdrawSubmit').disabled=!connected;
-  $('#withdrawSubmit').textContent=connected?(language==='en'?'Create withdrawal request ↗':'Çekim talebi oluştur ↗'):t('Cüzdan bağla ve devam et ↗');
-  $('#walletConnectFoot').textContent=connected
-    ?(language==='en'?'Wallet session active · No transaction will be sent':'Cüzdan oturumu aktif · Herhangi bir işlem gönderilmez')
-    :(language==='en'?'No manual address · Connect securely via TON Connect':'Adres girişi yok · Bağlantı TON Connect üzerinden açılır');
-  if(connected){
-    $('#connectWalletLabel').textContent=language==='en'?'Wallet connected':'Cüzdan bağlandı';
-  }else{
-    $('#connectWalletLabel').textContent=t('Telegram Cüzdanı Bağla');
-  }
-}
-function initTonConnect(){
-  const isHttps=location.protocol==='https:';
-  if(!isHttps){renderWalletStatus();return;}
-  if(!window.TON_CONNECT_UI?.TonConnectUI){showToast(t('TON Connect yüklenemedi. İnternet bağlantını kontrol et.'));return;}
-  try{
-    const manifestUrl=new URL('./tonconnect-manifest.json',location.href).href;
-    tonConnectUI=new window.TON_CONNECT_UI.TonConnectUI({manifestUrl,uiPreferences:{theme:'DARK'}});
-    tonConnectUI.onStatusChange(wallet=>{
-      connectedWallet=wallet||null;
-      if(wallet?.account?.address){
-        const helper=window.TON_CONNECT_UI?.toUserFriendlyAddress;
-        walletAddress=helper?helper(wallet.account.address):wallet.account.address;
-      }else walletAddress='';
-      renderWalletStatus();
-      if(connectedWallet)onWalletConnected();
-    },error=>{console.warn('TON Connect status error',error);});
-  }catch(error){console.error(error);showToast(t('Cüzdan bağlantısı açılamadı.'));}
-}
-async function connectTonWallet(){
-  haptic();
-  if(!tonConnectUI){
-    showToast(location.protocol==='https:'?t('TON Connect yüklenemedi. İnternet bağlantını kontrol et.'):t('Cüzdan bağlantısı için uygulamanın HTTPS üzerinde yayınlanması gerekiyor.'));
-    return;
-  }
-  try{await tonConnectUI.openModal();}catch(error){console.error(error);showToast(t('Cüzdan bağlantısı açılamadı.'));}
-}
-function connectWalletFromTask(){if(connectedWallet){navigate('withdraw');showToast(language==='en'?'Your wallet is already connected':'Cüzdanın zaten bağlı');return;}navigate('withdraw');setTimeout(connectTonWallet,220);}
-async function disconnectTonWallet(){
-  if(!tonConnectUI)return;
-  try{await tonConnectUI.disconnect();connectedWallet=null;walletAddress='';renderWalletStatus();showToast(t('Cüzdan bağlantısı kesildi.'));haptic();}
-  catch(error){console.error(error);showToast(t('Cüzdan bağlantısı açılamadı.'));}
-}
-function markWalletTaskDone(){
-  const row=$('[data-task="wallet"]');
-  if(!row)return;
-  row.classList.add('done');
-  row.querySelector('.task-action').innerHTML='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 4 4L19 6"/></svg>';
-  setDynamicText(row.querySelector('.task-desc'),language==='en'?'Wallet connected · Demo task completed':'Cüzdan bağlandı · Demo görev tamamlandı');
-  setDynamicText(row.querySelector('.reward-chip'),language==='en'?'Done':'Tamamlandı');
-}
-function onWalletConnected(){
-  markWalletTaskDone();
-  if(!walletTaskRewarded){
-    walletTaskRewarded=true;
-    // Illustrative client-side reward only. Production rewards must be server-authorized.
-    demoTotal+=0.25;demoAvailable+=0.25;
-    try{localStorage.setItem('adn_wallet_task_rewarded','1');localStorage.setItem('adn_demo_total',String(demoTotal));localStorage.setItem('adn_demo_available',String(demoAvailable));}catch(e){}
-    renderDemoBalances();
-    showToast(t('Cüzdan bağlandı. Cüzdan bağlama görevi demo olarak tamamlandı.'));
-  }
-}
-function submitDemoWithdrawal(event){
-  event.preventDefault();
-  if(!connectedWallet){showToast(t('Önce TON cüzdanını bağla.'));return;}
-  const amount=Number($('#withdrawAmount').value);
-  if(!Number.isFinite(amount)||amount<=0||amount>demoAvailable){showToast(t('Geçerli bir çekim miktarı gir.'));return;}
-  showToast(t('Önizleme: Gerçek çekim talebi oluşturulmadı.'));
-  haptic();
-}
-
-// Account activity bottom sheet: backdrop click and a downward swipe on the grab zone dismiss it.
-function openActivitySheet(){
-  haptic();const backdrop=$('#activitySheetBackdrop');backdrop.classList.add('show');backdrop.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
-}
-function closeActivitySheet(){
-  const backdrop=$('#activitySheetBackdrop');backdrop.classList.remove('show','dragging');backdrop.setAttribute('aria-hidden','true');$('#activitySheet').style.transform='';document.body.style.overflow='';
-}
-const sheetDragZone=$('#sheetDragZone'),sheetBackdrop=$('#activitySheetBackdrop'),activitySheet=$('#activitySheet');
-let sheetPointerStart=0,sheetPointerDelta=0,sheetDragging=false,sheetPointerId=null;
-sheetDragZone.addEventListener('pointerdown',e=>{
-  sheetDragging=true;sheetPointerStart=e.clientY;sheetPointerDelta=0;sheetPointerId=e.pointerId;
-  sheetBackdrop.classList.add('dragging');
-  try{sheetDragZone.setPointerCapture(e.pointerId);}catch(err){}
-});
-sheetDragZone.addEventListener('pointermove',e=>{
-  if(!sheetDragging||e.pointerId!==sheetPointerId)return;
-  sheetPointerDelta=Math.max(0,e.clientY-sheetPointerStart);
-  activitySheet.style.transform=`translateY(${sheetPointerDelta}px)`;
-  sheetBackdrop.style.backgroundColor=`rgba(0,0,0,${Math.max(.25,.68-sheetPointerDelta/700)})`;
-});
-function endSheetDrag(e){
-  if(!sheetDragging||(e.pointerId!==undefined&&e.pointerId!==sheetPointerId))return;
-  const delta=sheetPointerDelta;sheetDragging=false;sheetPointerId=null;sheetBackdrop.classList.remove('dragging');sheetBackdrop.style.backgroundColor='';
-  if(delta>82)closeActivitySheet();else activitySheet.style.transform='';
-}
-sheetDragZone.addEventListener('pointerup',endSheetDrag);
-sheetDragZone.addEventListener('pointercancel',endSheetDrag);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeActivitySheet();closeProfile();}});
-
-// Initialization
-initTelegramProfile();
-captureTextNodes();
-if(walletTaskRewarded)markWalletTaskDone();
-renderDemoBalances();
-initTonConnect();
-setLanguage('tr',false);
-goSlide(0,{feedback:false,restart:false});
-restartAutoSlide();
-</script>
+<div class="modal-backdrop" id="profileModal" onclick="if(event.target===this)closeProfile()"><div class="modal"><div class="modal-handle"></div><div class="modal-title">Profil & Ayarlar</div><div class="modal-sub">Hesabın ve uygulama tercihlerin</div><div class="modal-row"><span>Telegram hesabı</span><b id="profileTelegramName">—</b></div><div class="modal-row"><span>Uygulama dili</span><div class="segmented"><button id="langTR" class="active" onclick="setLanguage('tr')">TR</button><button id="langEN" onclick="setLanguage('en')">EN</button></div></div><div class="modal-row"><span>Destek</span><button class="text-link" onclick="telegram?.openTelegramLink?.('https://t.me/AirdropNoktasiSohbet');closeProfile()">Yardım merkezi ↗</button></div><button class="submit-btn" style="margin-top:13px" onclick="closeProfile()">Tamam</button></div></div>
+<div class="sheet-backdrop" id="activitySheetBackdrop" onclick="if(event.target===this)closeActivitySheet()"><section class="activity-sheet" id="activitySheet" role="dialog" aria-modal="true" aria-labelledby="activitySheetTitle"><div class="sheet-drag-zone" id="sheetDragZone"><div class="sheet-handle"></div><div class="sheet-heading"><div><div class="sheet-kicker">AIRDROP NOKTASI</div><h2 id="activitySheetTitle">Hesap hareketleri</h2><p>Kazançların ve bakiye değişimlerin</p></div><button class="sheet-close" type="button" onclick="closeActivitySheet()" aria-label="Kapat">×</button></div></div><div class="sheet-scroll"><div class="sheet-summary"><span>TOPLAM KAZANÇ</span><b id="sheetTotal">—</b></div><div class="sheet-transactions" id="sheetTransactions" data-empty="Henüz hesap hareketin yok."></div></div></section></div>
+<script src="/app.js" defer></script>
 </body>
 </html>
