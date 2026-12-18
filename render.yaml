@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: airdrop-noktasi-rewards
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: BOT_USERNAME
+        sync: false
+      - key: BOT_APP_SHORT_NAME
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: TG_INIT_DATA_MAX_AGE_SECONDS
+        value: "3600"
+      - key: CHANNEL_USERNAME
+        value: "@AirdropNoktasiDuyuru"
+      - key: ADMIN_TELEGRAM_ID
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: TON_NETWORK
+        value: "-239"
+      - key: TONCENTER_ENDPOINT
+        value: "https://toncenter.com/api/v2/jsonRPC"
+      - key: TONCENTER_API_KEY
+        sync: false

@@ -1,0 +1,23 @@
+{
+  "name": "airdrop-noktasi-rewards",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "build": "node --check server/app.js && node --check server/telegram-auth.js && node --check server/ton-proof.js && node --check server/index.js && node --check public/app.js && node tests/check-project.js",
+    "test": "node tests/check-project.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "@ton/crypto": "^3.3.0",
+    "@ton/ton": "^16.3.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "helmet": "^8.1.0",
+    "zod": "^4.1.5"
+  }
+}
