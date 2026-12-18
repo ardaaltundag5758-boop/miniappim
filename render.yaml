@@ -1,7 +1,6 @@
 services:
   - type: web
     name: airdrop-noktasi-rewards
-    plan: free
     runtime: docker
     dockerfilePath: ./Dockerfile
     dockerContext: .
